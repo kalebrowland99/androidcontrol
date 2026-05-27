@@ -87,15 +87,9 @@ The main STF control page now includes a `Batch Control` tab to the left of `Das
 
 Open any device in STF, click `Batch Control`, and you will see all connected phones mirrored in a grid. Gesture on any mirrored phone. With `Batch Control` enabled, the gesture is broadcast to every phone. Toggle to `Single Control` to send actions only to the selected phone.
 
-The tab uses STF's existing minicap WebSocket streams for live phone views, plus a local backend at port `7210` for batch ADB input. The backend is started automatically by `Start STF.command` and `start.sh`.
+The tab uses STF's existing minicap WebSocket streams for live phone views, plus a local backend at port `7210` for batch ADB input. Double-click `Start STF.command` (or run `./start.sh`) to start Docker, STF, and that backend together.
 
 Use `Hide Phones` when you only need the big STF phone view. This closes the batch grid streams so they do not compete with the main stream. Use `Lock Portrait` if devices rotate sideways; in Batch Control it applies to all phones, and in Single Control it applies only to the selected phone.
-
-You can also open the batch-control panel directly:
-
-```sh
-./scripts/group-control-server.py
-```
 
 Keep every phone on the same screen before using batch control. It works best when all target phones use the same resolution and orientation.
 

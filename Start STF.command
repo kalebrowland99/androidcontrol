@@ -3,7 +3,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
-echo "Starting Android Farm STF..."
+echo "Starting Android Farm (STF + Batch Control)..."
 echo
 
 ./start.sh

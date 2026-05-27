@@ -40,6 +40,11 @@ if [ -z "${STF_PUBLIC_IP:-}" ]; then
   export STF_PUBLIC_IP
 fi
 
+if [ -z "${STF_PUBLIC_IP:-}" ]; then
+  echo "Could not detect LAN IP. Set STF_PUBLIC_IP in .env and try again." >&2
+  exit 1
+fi
+
 if ! command -v docker >/dev/null 2>&1; then
   echo "docker was not found. Install Docker Desktop or add its CLI to PATH." >&2
   exit 1
@@ -93,9 +98,25 @@ docker compose up -d
 echo
 docker compose ps
 
+STF_URL="http://${STF_PUBLIC_IP}:7100"
+
 echo
-echo "STF is starting at: http://${STF_PUBLIC_IP}:7100"
+echo "STF URL: ${STF_URL}"
 echo "Batch Control backend: http://${STF_PUBLIC_IP}:7210"
 echo "Recent STF device status:"
 docker compose logs --no-color stf |
   python3 -c "import sys; lines=sys.stdin.read().splitlines(); print('registered', sum('Registered device' in line for line in lines)); print('fully_operational', sum('Fully operational' in line for line in lines)); print('errors', sum((' ERR/' in line or ' FTL/' in line) for line in lines))"
+
+echo
+echo "Waiting for STF, then opening your browser at ${STF_URL}..."
+for _ in $(seq 1 45); do
+  if curl -sf -o /dev/null "http://127.0.0.1:7100" 2>/dev/null; then
+    open "$STF_URL"
+    echo "Opened ${STF_URL}"
+    exit 0
+  fi
+  sleep 2
+done
+
+open "$STF_URL"
+echo "Opened ${STF_URL} (STF may still be starting — refresh if needed)"
