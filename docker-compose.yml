@@ -1,0 +1,41 @@
+services:
+  rethinkdb:
+    image: rethinkdb:2.4.2
+    container_name: androidfarm-rethinkdb
+    restart: unless-stopped
+    volumes:
+      - rethinkdb-data:/data
+    command: rethinkdb --bind all --cache-size 2048
+
+  stf:
+    build:
+      context: ./stf-source
+    image: androidfarm/stf-batch-control:local
+    container_name: androidfarm-stf
+    restart: unless-stopped
+    depends_on:
+      - rethinkdb
+    ports:
+      - "7100:7100"
+      - "7110:7110"
+      - "7400-7500:7400-7500"
+    environment:
+      TZ: ${TZ:-America/Chicago}
+      RETHINKDB_PORT_28015_TCP: tcp://rethinkdb:28015
+      STF_ADMIN_EMAIL: ${STF_ADMIN_EMAIL:-administrator@fakedomain.com}
+      STF_ADMIN_NAME: ${STF_ADMIN_NAME:-administrator}
+    command:
+      - stf
+      - local
+      - --adb-host
+      - ${ADB_HOST:-host.docker.internal}
+      - --public-ip
+      - ${STF_PUBLIC_IP:?Set STF_PUBLIC_IP in .env to this Mac's LAN IP}
+      - --provider-min-port
+      - "7400"
+      - --provider-max-port
+      - "7500"
+      - --lock-rotation
+
+volumes:
+  rethinkdb-data:

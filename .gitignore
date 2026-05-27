@@ -1,0 +1,17 @@
+.env
+.DS_Store
+.group-control.pid
+group-control.log
+__pycache__/
+*.pyc
+
+stf-source/node_modules/
+stf-source/res/bower_components/
+stf-source/res/build/
+stf-source/res/test_out/
+stf-source/rethinkdb_data/
+stf-source/temp/
+stf-source/tmp/
+stf-source/.eslintcache
+stf-source/package-lock.json
+stf-source/yarn.lock

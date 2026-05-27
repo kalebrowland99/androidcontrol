@@ -1,0 +1,7 @@
+.batch-control-frame(ng-controller='BatchControlCtrl')
+  .alert.alert-info.batch-control-help
+    span(translate) Batch Control shows all connected phones and can broadcast gestures to every phone. Toggle Batch Control inside the panel for single-device control.
+  iframe.batch-control-iframe(
+    ng-src='{{batchControlUrl}}'
+    title='Batch Control'
+    frameborder='0')
